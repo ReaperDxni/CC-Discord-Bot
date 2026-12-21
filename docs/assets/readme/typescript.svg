@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="28" role="img" aria-label="TypeScript strict">
+  <rect x=".5" y=".5" width="157" height="27" rx="6" fill="#191c2a" stroke="#42485e"/>
+  <path d="M11 8h4v2h-2v8h2v2h-4v-5H9v-2h2zM21 8h-4v2h2v8h-2v2h4v-5h2v-2h-2z" fill="#93bfff"/>
+  <text x="30" y="18" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#edf1ff">TypeScript <tspan fill="#93bfff">strict</tspan></text>
+</svg>

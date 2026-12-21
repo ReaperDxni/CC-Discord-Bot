@@ -1,0 +1,36 @@
+{
+  "name": "@reaperdxni/cc-bot",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "bot": "node src/cli.ts bot",
+    "db": "node src/database/cli.ts",
+    "plan": "node src/cli.ts plan",
+    "simulate": "node src/cli.ts simulate",
+    "security": "node src/cli.ts security",
+    "messages": "node src/cli.ts messages",
+    "permissions": "node src/cli.ts permissions",
+    "snapshot": "node src/cli.ts snapshot",
+    "designer": "node src/designer/build.ts",
+    "readiness": "node src/cli.ts readiness",
+    "observe": "node src/cli.ts observe",
+    "compare": "node src/cli.ts compare",
+    "inspect": "node src/cli.ts inspect",
+    "apply": "node src/cli.ts apply",
+    "test": "node --test tests/*.test.ts",
+    "verify": "node src/cli.ts verify",
+    "welcome": "node src/cli.ts welcome",
+    "practice": "node src/cli.ts practice"
+  },
+  "dependencies": {
+    "@reaperdxni/discord-core": "0.1.0",
+    "@reaperdxni/discord-community": "0.1.0",
+    "@reaperdxni/discord-moderation": "0.1.0",
+    "@reaperdxni/discord-tickets": "0.1.0"
+  },
+  "devDependencies": {
+    "discord-api-types": "^0.38.64",
+    "esbuild": "^0.28.2"
+  }
+}

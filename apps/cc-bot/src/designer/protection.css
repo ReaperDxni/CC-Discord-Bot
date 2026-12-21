@@ -1,0 +1,40 @@
+.protection { grid-column: 1 / -1; container-type: inline-size }
+.protection h2 { font-size: 17px }
+.protection h3 { margin: 0 0 14px; font-size: 15px }
+.protection .protection-toolbar { align-items: end }
+.protection-toolbar label { flex: 1 1 200px; min-width: 0 }
+.protection button { min-height: 40px }
+.protection-results:empty { display: none }
+.protection [role=status]:empty { position: absolute; width: 1px; height: 1px; overflow: hidden }
+.protection [role=status] { color: var(--mint); font-weight: 600 }
+.protection details { background: var(--bg); padding: 0 14px; border-radius: 9px }
+.protection summary { padding: 11px 0; cursor: pointer; font-weight: 600 }
+.protection summary::marker { color: var(--mint) }
+.protection-rules { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,345px),1fr)); gap: 10px 24px; margin: 12px 0 }
+.protection-rule { display: grid; grid-template-columns: minmax(0,1fr) 88px 98px; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding-top: 8px }
+.protection-rule label:first-child { display: flex; gap: 9px; align-items: center; color: white; font-weight: 600 }
+.protection input[type=checkbox] { width: 18px; height: 18px }
+.protection fieldset { border: 0; padding: 0; min-width: 0 }
+.protection fieldset label { min-height: 30px; color: white }
+.protection input:invalid { border-color: #ff9a9a }
+.protection-line { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 16px; font-size: 13px }
+.protection-line span { color: #b6bfd1; font-variant-numeric: tabular-nums }
+.protection-line span:first-child { min-width: 38px }
+.protection-line span:last-child { margin-left: auto }
+.protection-results li > small { color: var(--muted); margin-top: 6px }
+.protection-line strong { color: var(--mint); min-width: 78px }
+#moderation-view .protection li.detected::before { background: #ffcb82 }
+#moderation-view .protection li.exempt::before { background: #b9b1ff }
+.protection .detected strong { color: #ffcb82 }
+.protection .exempt strong { color: #b9b1ff }
+.protection-finding { display: grid; gap: 7px; padding: 14px; background: var(--bg); border-radius: 9px; margin-top: 10px }
+.protection-finding button { justify-self: start }
+@container (max-width: 430px) {
+  .protection-rule { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .protection-rule label:first-child { grid-column: 1 / -1 }
+  .protection-toolbar label { flex-basis: 100% }
+  .protection-toolbar button { flex: 1 1 auto }
+  .protection-line { column-gap: 8px }
+  .protection-line strong { min-width: 0 }
+  .protection-line span:last-child { flex-basis: 100% }
+}

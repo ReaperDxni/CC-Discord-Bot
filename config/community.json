@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "welcome": {
+    "channelId": "channel-welcome",
+    "template": "Welcome to {server}, {member}!\n\nRead {channel:channel-rules} and check {channel:channel-getting-started} for your first steps.\nWhen you're ready, say hello in {channel:channel-lobby}!"
+  },
+  "verification": {
+    "rulesChannelId": "channel-rules",
+    "roleId": "role-orchard-player"
+  }
+}

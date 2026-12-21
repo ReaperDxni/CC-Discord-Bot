@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "modules": {
+    "knowledgeBase": false,
+    "bugs": false,
+    "suggestions": false,
+    "giveaways": false,
+    "selfRoles": false,
+    "updates": false
+  }
+}

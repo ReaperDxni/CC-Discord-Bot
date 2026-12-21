@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="28" role="img" aria-label="6 offline modules">
+  <rect x=".5" y=".5" width="153" height="27" rx="6" fill="#191c2a" stroke="#42485e"/>
+  <path d="M9 8h5v5H9zM16 8h5v5h-5zM9 15h5v5H9zM16 15h5v5h-5z" fill="#bdaaff"/>
+  <text x="28" y="18" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#bdaaff">6 offline <tspan fill="#edf1ff">modules</tspan></text>
+</svg>

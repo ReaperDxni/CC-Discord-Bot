@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "threads": [
+    {
+      "id": "orchard-walk",
+      "channelId": "channel-feedback",
+      "visibility": "private",
+      "memberIds": [
+        "tester"
+      ]
+    },
+    {
+      "id": "older-question",
+      "channelId": "channel-questions",
+      "visibility": "public",
+      "memberIds": [],
+      "archived": true,
+      "checkBotReply": true
+    },
+    {
+      "id": "scout-tour",
+      "channelId": "channel-scouts",
+      "visibility": "public",
+      "memberIds": [],
+      "locked": true
+    }
+  ]
+}

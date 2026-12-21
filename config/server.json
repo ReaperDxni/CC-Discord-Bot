@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "server": {
+    "name": "Orchard Club",
+    "description": "A fictional community for offline exercises."
+  },
+  "roles": [
+    {
+      "id": "role-orchard-team",
+      "name": "Orchard Host"
+    },
+    {
+      "id": "role-orchard-developer",
+      "name": "Orchard Maker"
+    },
+    {
+      "id": "role-orchard-moderator",
+      "name": "Orchard Steward"
+    },
+    {
+      "id": "role-orchard-tester",
+      "name": "Orchard Scout"
+    },
+    {
+      "id": "role-orchard-player",
+      "name": "Orchard Member"
+    }
+  ],
+  "categories": [
+    {
+      "id": "category-start",
+      "name": "Start Here",
+      "access": "announcements",
+      "roles": [
+        "role-orchard-team"
+      ],
+      "channels": [
+        {
+          "id": "channel-welcome",
+          "name": "welcome",
+          "type": "text"
+        },
+        {
+          "id": "channel-rules",
+          "name": "rules",
+          "type": "text"
+        },
+        {
+          "id": "channel-getting-started",
+          "name": "garden-guide",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "category-board",
+      "name": "Noticeboard",
+      "access": "announcements",
+      "roles": [
+        "role-orchard-moderator"
+      ],
+      "channels": [
+        {
+          "id": "channel-announcements",
+          "name": "notices",
+          "type": "text"
+        },
+        {
+          "id": "channel-patch-notes",
+          "name": "harvest-notes",
+          "type": "text"
+        },
+        {
+          "id": "channel-dev-updates",
+          "name": "workshop-news",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "category-garden",
+      "name": "Garden",
+      "access": "standard",
+      "roles": [],
+      "channels": [
+        {
+          "id": "channel-lobby",
+          "name": "garden-chat",
+          "type": "text"
+        },
+        {
+          "id": "channel-questions",
+          "name": "ask-a-grower",
+          "type": "text"
+        },
+        {
+          "id": "channel-feedback",
+          "name": "ideas",
+          "type": "text"
+        },
+        {
+          "id": "channel-bug-reports",
+          "name": "pest-reports",
+          "type": "text"
+        },
+        {
+          "id": "channel-porch",
+          "name": "Garden Porch",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "id": "category-trail",
+      "name": "Nature Trail",
+      "access": "private",
+      "roles": [
+        "role-orchard-tester",
+        "role-orchard-moderator"
+      ],
+      "channels": [
+        {
+          "id": "channel-scouts",
+          "name": "apple-notes",
+          "type": "text"
+        },
+        {
+          "id": "channel-grove",
+          "name": "Apple Grove",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "id": "category-shed",
+      "name": "Tool Shed",
+      "access": "private",
+      "roles": [
+        "role-orchard-team"
+      ],
+      "channels": [
+        {
+          "id": "channel-shed",
+          "name": "shed-notes",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "kind": "discord-readiness",
+  "guildId": "123456789012345670",
+  "name": "Orchard Club",
+  "capturedAt": "2026-04-04T14:30:00Z",
+  "bot": {
+    "id": "123456789012345671",
+    "username": "Orchard Helper"
+  },
+  "bindingBlockers": [],
+  "modules": [
+    {
+      "id": "welcome",
+      "enabled": true,
+      "status": "ready",
+      "checks": [
+        {
+          "target": "welcome",
+          "requirement": "ViewChannel",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "welcome",
+          "requirement": "SendMessages",
+          "code": "passed",
+          "remediation": ""
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "enabled": true,
+      "status": "blocked",
+      "checks": [
+        {
+          "target": "rules",
+          "requirement": "ViewChannel",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "rules",
+          "requirement": "ReadMessageHistory",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "rules",
+          "requirement": "SendMessages",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "player",
+          "requirement": "ManageRoles",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "player",
+          "requirement": "RoleHierarchy",
+          "code": "hierarchy",
+          "remediation": "Review role order. The bot must rank strictly above the role it assigns."
+        }
+      ]
+    },
+    {
+      "id": "tickets",
+      "enabled": true,
+      "status": "unverified",
+      "checks": [
+        {
+          "target": "staff",
+          "requirement": "StaffRole",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "tickets",
+          "requirement": "ViewChannel",
+          "code": "unverified",
+          "remediation": "No destination was supplied. Review the module configuration before relying on delivery."
+        },
+        {
+          "target": "tickets",
+          "requirement": "SendMessages",
+          "code": "unverified",
+          "remediation": "No destination was supplied. Review the module configuration before relying on delivery."
+        },
+        {
+          "target": "tickets",
+          "requirement": "ReadMessageHistory",
+          "code": "unverified",
+          "remediation": "No destination was supplied. Review the module configuration before relying on delivery."
+        }
+      ]
+    },
+    {
+      "id": "moderation",
+      "enabled": true,
+      "status": "blocked",
+      "checks": [
+        {
+          "target": "staff",
+          "requirement": "StaffRole",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "123456789012345670",
+          "requirement": "ModerateMembers",
+          "code": "missingPermission",
+          "remediation": "Review the bot’s server permissions and assigned roles."
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "enabled": false,
+      "status": "disabled",
+      "checks": []
+    },
+    {
+      "id": "polls",
+      "enabled": true,
+      "status": "unverified",
+      "checks": [
+        {
+          "target": "staff",
+          "requirement": "StaffRole",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "polls",
+          "requirement": "ViewChannel",
+          "code": "unverified",
+          "remediation": "No destination was supplied. Review the module configuration before relying on delivery."
+        },
+        {
+          "target": "polls",
+          "requirement": "SendMessages",
+          "code": "unverified",
+          "remediation": "No destination was supplied. Review the module configuration before relying on delivery."
+        }
+      ]
+    },
+    {
+      "id": "playtesting",
+      "enabled": true,
+      "status": "unverified",
+      "checks": [
+        {
+          "target": "staff",
+          "requirement": "StaffRole",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "playtesting",
+          "requirement": "Destination",
+          "code": "unverified",
+          "remediation": "No destination was supplied. Review the module configuration before relying on delivery."
+        }
+      ]
+    }
+  ],
+  "drafts": [
+    {
+      "id": "rules",
+      "status": "ready",
+      "checks": [
+        {
+          "target": "rules",
+          "requirement": "ViewChannel",
+          "code": "passed",
+          "remediation": ""
+        },
+        {
+          "target": "rules",
+          "requirement": "SendMessages",
+          "code": "passed",
+          "remediation": ""
+        }
+      ]
+    }
+  ]
+}

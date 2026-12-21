@@ -1,0 +1,63 @@
+.binding-review {
+  container-type: inline-size;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-top: 18px;
+  padding: clamp(12px, 2vw, 22px);
+  overflow-wrap: anywhere;
+}
+.binding-review :is(.binding-header,.binding-pager,.binding-filters) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.binding-review h2 { font-size: 18px; margin-right: auto }
+.binding-review :is(.binding-header strong,.binding-linked,.binding-options button > span:last-child) { color: var(--mint) }
+.binding-review p { margin: 4px 0 0 }
+.binding-review .binding-filters { margin: 12px 0 }
+.binding-review .binding-filters input { flex: 3 1 310px; min-width: 0 }
+.binding-review input[type="search"]::placeholder { color: var(--muted); opacity: 1 }
+.binding-review select { flex: 1 1 130px }
+.binding-review .binding-pager { margin-bottom: 10px }
+.binding-review .binding-pager small { margin-right: auto }
+.binding-review .binding-row {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr)) 136px;
+  align-items: center;
+  gap: 12px;
+}
+.binding-review .binding-identity { display: grid; min-width: 0; gap: 2px; text-align: left }
+.binding-review small { font-size: 13px; font-weight: 400; text-transform: none }
+.binding-review button { justify-content: center; border-color: #768398 }
+.binding-review .binding-picker { grid-column: 1 / -1 }
+.binding-review .binding-picker > small { display: block; margin: 8px 0 }
+.binding-review .binding-options { max-height: 290px; overflow: auto; padding: 6px }
+.binding-review .binding-options button { width: 100%; justify-content: space-between; margin-bottom: 8px }
+.binding-review :focus-visible { outline: 3px solid var(--mint); outline-offset: 3px }
+@container (max-width: 590px) {
+  .binding-review .binding-row { grid-template-columns: minmax(0,1fr); gap: 8px }
+  .binding-review .binding-pager small { width: 100% }
+}
+.binding-review .binding-options button > span:last-child { flex: none }
+
+#load-observation { color: var(--mint); background: #1c3532; border-color: #427769 }
+#load-observation:hover { background: #254843 }
+#observation-tools { margin-top: 16px }
+.plan-views { display: flex; padding: 3px; border-radius: 10px; background: var(--panel); margin-right: auto }
+.plan-views button { justify-content: center; background: transparent; border-color: transparent; color: #bac3d4 }
+.plan-views [aria-pressed=true] { background: #233e3b; color: var(--mint); border-color: #427769 }
+#binding-status,#plan-status { color: #ffcd8b; margin-block: 10px }
+/* Keep the live regions in the accessibility tree before the first update. */
+#binding-status:empty,#plan-status:empty { margin: 0 }
+#plan-status[data-passed] { color: var(--mint) }
+#operations summary { overflow-wrap: anywhere }
+#binding-panel .binding-identity strong { unicode-bidi: isolate }
+@media (max-width: 520px) {
+  #scenario-view .scenario-actions > * { flex: 1 1 auto; justify-content: center }
+  #scenario-view .plan-views { flex-basis: 100% }
+  .plan-views button { flex: 1 }
+}

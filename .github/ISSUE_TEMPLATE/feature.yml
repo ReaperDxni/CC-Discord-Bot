@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose an improvement to the designer, simulator or tooling.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional examples. Leave private server details, credentials and exports out of public issues.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task and where the current workflow gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change?
+      description: Include the command or screen and who would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How could we verify the improvement?
+      description: Suggest a small scenario and an observable result.

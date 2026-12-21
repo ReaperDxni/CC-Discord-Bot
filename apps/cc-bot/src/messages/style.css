@@ -1,0 +1,93 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font: 14px/1.5 system-ui,sans-serif; background:#101116; color:#f3f4fb; --line:#2b2e39; --muted:#a3a8ba; --violet:#b8adff }
+body,h1,h2,h3,p,pre { margin:0 }
+header,.brand,button,.top,.switch,.destination,.author,.summary,.test,h2 { display:flex; align-items:center }
+header { height:70px; border-bottom:1px solid var(--line); background:#17181f; padding:0 4vw; gap:20px }
+.brand { font-size:17px; font-weight:650; gap:13px; letter-spacing:-.3px }
+.mark { display:grid; place-items:center; background:linear-gradient(145deg,#9789ff,#6357d7); width:34px; height:34px; border-radius:11px; font-size:17px; font-style:italic; font-weight:900; letter-spacing:-1.5px; color:white }
+.offline { margin-left:auto; color:#81dfbf; font-weight:600; font-size:13px }
+.offline:before { content:''; display:inline-block; width:7px; height:7px; background:currentColor; border-radius:50%; margin-right:8px }
+button,input,select { color:inherit; font:inherit; border:1px solid #373a48; border-radius:8px; background:#20222c; padding:9px 13px }
+button { cursor:pointer; font-size:13px; font-weight:600; gap:9px; justify-content:center }
+button:disabled { opacity:.55; cursor:default }
+button:hover:not(:disabled) { filter:brightness(1.2) }
+:focus-visible { outline:2px solid var(--violet); outline-offset:2px }
+svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linejoin:round; stroke-linecap:round; flex-shrink:0 }
+main { display:grid; grid-template-columns:235px minmax(0,1fr); gap:clamp(28px,5vw,76px); max-width:1190px; padding:36px 36px 55px; margin:auto }
+aside { padding-top:9px; min-width:0 }
+h2,.eyebrow { font-size:11px; font-weight:700; letter-spacing:1.45px; text-transform:uppercase; color:var(--muted) }
+h2 span { margin-left:auto; background:#252833; padding:1px 7px; border-radius:6px; letter-spacing:0 }
+nav { margin:15px 0 26px; display:grid; gap:5px }
+nav button { width:100%; min-width:0; justify-content:flex-start; text-align:left; background:transparent; color:#b5bbce; border-color:transparent; font-size:14px; padding:12px; font-weight:500; gap:13px; overflow-wrap:anywhere }
+nav button:hover { background:#1b1d27 }
+nav button[aria-pressed=true] { color:#d5ceff; background:#28253f; border-color:#423d63; font-weight:600 }
+nav button[aria-pressed=true] svg { color:var(--violet) }
+.profile { border-top:1px solid var(--line); padding-top:24px }
+label { display:block; font-size:13px; margin-top:15px; color:#c1c5d3 }
+input,select { display:block; width:100%; margin-top:6px; font-size:14px; padding:10px 12px; color:#f4f4fa; background:#191b24 }
+section { min-width:0; overflow-wrap:anywhere }
+.top { justify-content:space-between; margin-bottom:21px; gap:12px; flex-wrap:wrap }
+.eyebrow { color:var(--violet); margin-bottom:3px }
+h1 { font-size:27px; letter-spacing:-.8px; line-height:1.25 }
+.switch { background:#1a1b24; padding:4px; border:1px solid var(--line); border-radius:10px }
+.switch button { border:0; padding:7px 15px; background:transparent; color:var(--muted); border-radius:6px }
+.switch button[aria-pressed=true] { background:#343642; color:#fff }
+article { background:#272933; border:1px solid #373a47; border-radius:14px; overflow:hidden }
+.destination { background:#23252e; padding:14px 21px; border-bottom:1px solid #181a22; gap:9px; font-size:15px }
+.destination span { color:var(--muted); font-size:21px; line-height:20px }
+small { font-size:12px; font-weight:450; color:var(--muted) }
+.destination small { margin-left:auto; flex-shrink:0 }
+#body { padding:23px }
+.chat { display:flex; gap:15px }
+.avatar { width:42px; height:42px; border-radius:50%; flex-shrink:0; font-size:19px }
+.post { min-width:0; flex:1 }
+.author { gap:8px; font-weight:650; font-size:15px; margin-bottom:8px; flex-wrap:wrap }
+.author span { border-radius:4px; padding:1px 5px; font-size:10px; font-weight:650; color:white; background:#635aea }
+p,pre,.embed { white-space:pre-wrap }
+p { color:#d2d5e0 }
+.embed { max-width:570px; padding:18px 22px; background:#1d1f28; border-radius:6px; border-left:4px solid #495064; margin-top:8px }
+.byline { font-size:12px; color:#c9cbe0 }
+h3 { font-size:19px; margin:7px 0; letter-spacing:-.35px }
+.fields { display:flex; flex-wrap:wrap; gap:16px; margin-top:16px }
+.fields div { flex-basis:100% }
+.fields div.inline { flex:1 1 150px }
+.fields p { margin-top:3px }
+.embed small,#check small { display:block; margin-top:17px }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px }
+.actions button { color:white; border:0; border-radius:6px; padding:9px 16px; overflow-wrap:anywhere }
+.primary { background:#6255dc }
+.secondary { background:#434654 }
+.success { background:#19745a }
+#feedback { margin:0 23px 20px; padding:13px 15px; background:#203939; color:#a0f1d7; border-radius:8px }
+#check { margin-top:22px; padding:0 3px }
+.summary { gap:13px; margin-bottom:11px }
+.summary span,.test b { padding:3px 9px; border-radius:6px; font-size:12px; font-weight:600 }
+.blocked { color:#ffc085; background:#3a2a23 }
+.warning { color:#ffc085; font-size:13px; margin-top:10px }
+.pass { color:#80e1bd; background:#1c342f }
+.test { border-bottom:1px solid var(--line); gap:10px; padding:9px 0; font-size:13px }
+.test b { width:22px; text-align:center; padding:1px 0 }
+.test span { margin-left:auto; color:var(--muted); text-align:right }
+pre { font-size:13px; max-height:58vh; overflow:auto }
+@media (max-width:780px) {
+  header { gap:10px; height:58px; padding:0 16px }
+  .brand { font-size:15px; gap:7px }
+  .mark { width:30px; height:30px; font-size:15px }
+  #reset { font-size:0; gap:0; padding:8px }
+  main { display:block; padding:20px 16px }
+  aside { padding:0 }
+  nav { grid-template-columns:repeat(2,minmax(0,1fr)); margin:10px 0 14px }
+  nav button { font-size:12px; padding:8px; gap:6px }
+  .profile { display:grid; grid-template-columns:1fr 1fr; gap:10px; border:0; padding:0 0 20px }
+  .profile h2,.eyebrow { display:none }
+  label { margin:0; min-width:0 }
+  .top { margin-bottom:14px }
+  h1 { font-size:22px }
+  .switch button { padding:5px 10px }
+  #body,.destination { padding:14px }
+  .chat { display:block }
+  .avatar { float:left; margin:0 10px 8px 0 }
+  .author { min-height:30px }
+  .embed { padding:14px; clear:both }
+  .test span { max-width:52% }
+}

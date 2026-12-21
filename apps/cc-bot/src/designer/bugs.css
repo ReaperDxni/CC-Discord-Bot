@@ -1,0 +1,41 @@
+.bug-view,.bug-layout,.bug-list,.bug-pair,.bug-queue,.bug-triage,.bug-log,.bug-section {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: start;
+  gap: 12px;
+}
+.bug-layout { grid-template-columns: minmax(220px,30%) minmax(0,1fr); gap: 20px }
+.bug-pair { grid-template-columns: repeat(auto-fit,minmax(min(185px,100%),1fr)); align-items: end }
+.bug-pair label { min-width: 0 }
+.bug-pair > .bug-pair { grid-template-columns: minmax(0,1fr) }
+.bug-list { max-height: 52vh; overflow-y: auto; margin: -5px; padding: 5px }
+.bug-view :is(input,textarea)::placeholder { color: var(--muted); opacity: 1 }
+.bug-view :is(h3,h4,ul,dl,dd) { margin: 0 }
+.bug-view h3 { font-size: 15px }
+.bug-view :is(h4,summary) { font-weight: 650 }
+.bug-view summary { cursor: pointer; min-height: 28px }
+.bug-view summary::marker { color: var(--mint) }
+.bug-view ul { padding-left: 20px; line-height: 1.65 }
+.bug-view details > :not(summary) { margin-top: 8px }
+.bug-view dl { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px 18px }
+.bug-view dt { color: var(--muted) }
+.bug-view dd,.bug-log > div,.bug-notice { white-space: pre-wrap }
+.bug-notice,.bug-triage,.bug-details {
+  border-radius: 9px;
+  padding: 14px;
+  background: #15181f;
+  border: 1px solid #373c49;
+}
+.bug-notice { margin: 0; color: #ffdeb0 }
+.bug-metrics { display: flex; flex-wrap: wrap; gap: 12px 24px; color: var(--mint) }
+.bug-view .bug-urgent { background: #452c26; color: #ffbd99; width: fit-content; padding: 4px 10px; border-radius: 20px }
+.bug-log > div,.bug-section { border-top: 1px solid var(--line); padding-top: 12px }
+.bug-log > div > small { color: var(--mint); margin-bottom: 4px }
+.bug-log details { margin-top: 6px }
+@media (max-width: 720px) {
+  .bug-layout { grid-template-columns: minmax(0,1fr); gap: 12px }
+  .bug-list { max-height: 27vh }
+  .bug-view dl { grid-template-columns: minmax(0,1fr); gap: 4px }
+  .bug-view dd { margin-bottom: 6px }
+  .bug-view .actions button { flex: 1; min-height: 44px }
+}

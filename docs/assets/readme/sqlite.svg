@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="121" height="28" role="img" aria-label="SQLite local">
+  <rect x=".5" y=".5" width="120" height="27" rx="6" fill="#191c2a" stroke="#42485e"/>
+  <path d="M9 8h12v3H9zM9 13h12v2H9zM9 17h12v3H9z" fill="#ffd299"/>
+  <text x="28" y="18" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#edf1ff">SQLite <tspan fill="#ffd299">local</tspan></text>
+</svg>

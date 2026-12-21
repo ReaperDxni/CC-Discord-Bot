@@ -1,0 +1,40 @@
+{
+  "name": "cc-discord-bot",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "bot": "npm run --silent bot --workspace=apps/cc-bot --",
+    "db": "npm run --silent db --workspace=apps/cc-bot --",
+    "plan": "npm run --silent plan --workspace=apps/cc-bot --",
+    "simulate": "npm run --silent simulate --workspace=apps/cc-bot --",
+    "security": "npm run --silent security --workspace=apps/cc-bot --",
+    "messages": "npm run --silent messages --workspace=apps/cc-bot --",
+    "permissions": "npm run --silent permissions --workspace=apps/cc-bot --",
+    "snapshot": "npm run --silent snapshot --workspace=apps/cc-bot --",
+    "designer": "npm run --silent designer --workspace=apps/cc-bot --",
+    "readiness": "npm run --silent readiness --workspace=apps/cc-bot --",
+    "observe": "npm run --silent observe --workspace=apps/cc-bot --",
+    "compare": "npm run --silent compare --workspace=apps/cc-bot --",
+    "inspect": "npm run --silent inspect --workspace=apps/cc-bot --",
+    "apply": "npm run --silent apply --workspace=apps/cc-bot --",
+    "typecheck": "tsc --noEmit",
+    "test": "npm test --workspaces --if-present",
+    "check:mango": "node apps/cc-bot/tests/mango-workflow.mjs",
+    "check": "npm run typecheck && npm test && npm run bot && npm run security && npm run plan && npm run simulate && npm run permissions && npm run welcome && npm run verify && npm run practice && npm run messages && npm run designer",
+    "verify": "npm run --silent verify --workspace=apps/cc-bot --",
+    "welcome": "npm run --silent welcome --workspace=apps/cc-bot --",
+    "practice": "npm run --silent practice --workspace=apps/cc-bot --"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
+}

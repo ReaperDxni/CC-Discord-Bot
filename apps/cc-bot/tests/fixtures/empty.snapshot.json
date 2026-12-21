@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "kind": "offline-snapshot",
+  "state": {
+    "guild": "offline-guild",
+    "bot": "offline-bot",
+    "roles": [],
+    "channels": []
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CC · Message preview</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><b class="mark">CC</b> Message preview</div>
+    <div class="offline">Offline</div>
+    <button id="reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Reset session</button>
+  </header>
+  <main>
+    <aside>
+      <h2>Message library <span id="total"></span></h2>
+      <nav aria-label="Message library"></nav>
+      <div class="profile">
+        <h2>Simulation</h2>
+        <label>View as<select id="profile"></select></label>
+        <label>Sample name<input id="name" maxlength="80" autocomplete="off" value="Alex"></label>
+      </div>
+    </aside>
+    <section>
+      <div class="top">
+        <div><div class="eyebrow">MESSAGE DRAFT</div><h1></h1></div>
+        <div class="switch"><button id="preview" aria-pressed="true">Preview</button><button id="json" aria-pressed="false">JSON</button></div>
+      </div>
+      <article>
+        <div class="destination"><span>#</span><strong id="channel"></strong><small>Local preview</small></div>
+        <div id="body"></div>
+        <div id="feedback" role="status" hidden></div>
+      </article>
+      <div id="check"></div>
+    </section>
+  </main>
+  <script type="application/json" id="data">/* INPUT */</script>
+  <script>/* SCRIPT */</script>
+</body>
+</html>

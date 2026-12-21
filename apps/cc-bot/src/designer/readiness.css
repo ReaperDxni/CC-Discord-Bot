@@ -1,0 +1,39 @@
+.discord-readiness { grid-column: 1 / -1; font-size: 13px; line-height: 1.5 }
+.discord-readiness .snapshot-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.discord-readiness .snapshot-header > :first-child { flex: 1 1 340px }
+.discord-readiness .overview-actions { margin: 0 }
+.discord-readiness button { min-height: 42px }
+.discord-readiness dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 14px; padding: 14px; background: var(--bg); border-radius: 10px }
+.discord-readiness dd { margin: 0; font-size: 15px; font-weight: 600 }
+.discord-readiness dt,.discord-readiness code { display: block; color: var(--muted); font-size: 12px; font-weight: 500 }
+.discord-readiness details { margin-top: 8px; background: var(--bg); border-radius: 8px; padding: 0 14px }
+.discord-readiness summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  cursor: pointer;
+  padding: 13px 0;
+  font-weight: 600;
+  list-style: none;
+}
+.discord-readiness summary::-webkit-details-marker { display: none }
+.discord-readiness summary span:first-child { position: relative; min-width: 0; padding-inline-start: 16px }
+.discord-readiness summary span:first-child::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: .48em;
+  width: .44em;
+  height: .44em;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.discord-readiness details[open] summary span:first-child::before { transform: rotate(135deg) }
+.discord-readiness summary:hover,.discord-readiness .success { color: var(--mint) }
+.discord-readiness .overview-state { margin-inline-start: auto; line-height: 1.25; font-size: 12px }
+.discord-readiness ul { list-style: none; padding: 0; margin: 0 }
+.discord-readiness li { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 0; align-items: baseline }
+.discord-readiness li p { width: 100%; margin: 0 }
+.discord-readiness details > p { padding-bottom: 12px; margin: 0 }

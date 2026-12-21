@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "kind": "discord-observation",
+  "guildId": "123456789012345670",
+  "name": "Orchard Club",
+  "capturedAt": "2026-03-20T08:30:00Z",
+  "approximateMembers": 42,
+  "state": {
+    "guild": "offline-guild",
+    "bot": "offline-bot",
+    "roles": [
+      { "id": "123456789012345671", "name": "Orchard Guide", "managed": false },
+      { "id": "123456789012345672", "name": "Integration", "managed": true }
+    ],
+    "channels": [
+      { "id": "123456789012345673", "name": "Start here", "type": 4, "permission_overwrites": [] },
+      { "id": "123456789012345674", "name": "greetings", "type": 0, "parent_id": "123456789012345673", "permission_overwrites": [] },
+      { "id": "123456789012345675", "name": "rules", "type": 0, "parent_id": "123456789012345673", "permission_overwrites": [] },
+      { "id": "123456789012345676", "name": "rules", "type": 0, "parent_id": "123456789012345673", "permission_overwrites": [] },
+      { "id": "123456789012345677", "name": "Orchard lounge", "type": 2, "parent_id": "123456789012345673", "permission_overwrites": [] }
+    ]
+  }
+}
