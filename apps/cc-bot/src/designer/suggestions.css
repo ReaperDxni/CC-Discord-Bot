@@ -1,0 +1,28 @@
+.suggestion-view,.suggestion-layout,.suggestion-section,.suggestion-list {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: start;
+  gap: 12px;
+}
+.suggestion-layout { grid-template-columns: minmax(230px,32%) minmax(0,1fr); gap: 20px }
+.suggestion-list { max-height: 48vh; overflow-y: auto; margin: -6px; padding: 6px }
+.suggestion-view .actions { flex-wrap: wrap; gap: 8px }
+.suggestion-view .actions button { white-space: normal; justify-content: center }
+.suggestion-view .actions button[aria-pressed=true] { border-color: #427769; color: var(--mint); background: #1c3532 }
+.suggestion-view > .actions .primary { margin-left: auto }
+.suggestion-view :is(input,textarea)::placeholder { color: var(--muted); opacity: 1 }
+.suggestion-view :is(h3,dl,dd) { margin: 0 }
+.suggestion-view h3 { font-size: 15px }
+.suggestion-view dt { color: var(--muted); font-size: 13px; margin-bottom: 4px }
+.suggestion-view dd + dt { margin-top: 12px }
+.suggestion-view :is(dd,.suggestion-notice,.suggestion-entry) { white-space: pre-wrap; line-height: 1.55 }
+.suggestion-view summary { cursor: pointer; min-height: 32px }
+.suggestion-view summary::marker,.suggestion-entry > small { color: var(--mint) }
+.suggestion-section { border-top: 1px solid var(--line); padding-top: 14px }
+.suggestion-notice,.suggestion-entry { padding: 12px; border-radius: 9px; background: #15181f }
+.suggestion-notice { margin: 0; color: #ffdeb0 }
+@media (max-width: 720px) {
+  .suggestion-layout { grid-template-columns: minmax(0,1fr); gap: 12px }
+  .suggestion-list { max-height: 27vh }
+  .suggestion-view .actions button { flex: 1 1 auto; min-height: 44px }
+}

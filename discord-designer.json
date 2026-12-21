@@ -1,0 +1,8 @@
+{
+  "autoLink": true,
+  "botManagement": true,
+  "administration": {
+    "staffRoleIds": ["role-orchard-team", "role-orchard-moderator"],
+    "testerRoleId": "role-orchard-tester"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "everyone": [
+    "ViewChannel", "ReadMessageHistory", "SendMessages", "SendMessagesInThreads",
+    "Connect", "Speak", "RequestToSpeak"
+  ],
+  "roles": [
+    { "id": "role-orchard-team", "permissions": [] },
+    { "id": "role-orchard-developer", "permissions": [] },
+    { "id": "role-orchard-moderator", "permissions": [] },
+    { "id": "role-orchard-tester", "permissions": [] },
+    { "id": "@bot", "permissions": ["ManageRoles", "EmbedLinks"] },
+    { "id": "role-orchard-player", "permissions": [] }
+  ],
+  "members": [
+    { "id": "newcomer", "roleIds": [] },
+    { "id": "player", "roleIds": ["role-orchard-player"] },
+    { "id": "tester", "roleIds": ["role-orchard-player", "role-orchard-tester"] },
+    { "id": "moderator", "roleIds": ["role-orchard-moderator"] },
+    { "id": "developer", "roleIds": ["role-orchard-developer"] },
+    { "id": "team", "roleIds": ["role-orchard-team"] }
+  ],
+  "overwrites": []
+}

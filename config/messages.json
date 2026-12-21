@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "rules",
+      "embeds": [{
+        "color": "#9685FF",
+        "author": "{server}  /  Getting started",
+        "title": "Community rules",
+        "description": "Welcome, {member}. Help us keep this a place where everyone can play, ask questions and share ideas.",
+        "fields": [
+          { "name": "01   Respect other players", "value": "Challenge ideas, never people. Leave harassment and personal attacks out of the conversation." },
+          { "name": "02   Protect private information", "value": "Ask before sharing private messages. Keep account details and invitations to yourself." },
+          { "name": "03   Keep channels useful", "value": "Use {channel:channel-questions} for help and {channel:channel-bug-reports} for reproducible issues. Avoid spam and repeated pings." }
+        ],
+        "footer": "Draft for review  ·  Sample rules"
+      }],
+      "buttons": [
+        { "id": "accept", "label": "Accept rules", "style": "primary", "action": "verify" },
+        { "id": "help", "label": "Get help", "style": "secondary", "action": "respond", "response": "Ask the team in {channel:channel-questions} if a rule is unclear." }
+      ]
+    },
+    {
+      "id": "welcome",
+      "content": "{welcome}",
+      "buttons": [
+        { "id": "rules", "label": "Read the rules", "style": "primary", "action": "open", "messageId": "rules" }
+      ]
+    },
+    {
+      "id": "update",
+      "embeds": [{
+        "color": "#42CFB4",
+        "author": "{server}  /  {value:section}",
+        "title": "{value:heading}",
+        "description": "{value:body}",
+        "footer": "Illustrative draft  ·  No release scheduled"
+      }],
+      "buttons": [
+        { "id": "feedback", "label": "Give feedback", "style": "secondary", "action": "respond", "response": "Share your thoughts in {channel:channel-feedback}. Please keep private details out of public posts." }
+      ]
+    },
+    {
+      "id": "release",
+      "embeds": [{
+        "color": "#F0B267",
+        "author": "Release notes  /  {value:version}",
+        "title": "{value:heading}",
+        "fields": [
+          { "name": "Changed", "value": "{value:changed}", "inline": true },
+          { "name": "Fixed", "value": "{value:fixed}", "inline": true },
+          { "name": "Found an issue?", "value": "Include your build number and steps to reproduce in {channel:channel-bug-reports}." }
+        ],
+        "footer": "Example build  ·  Fictional changes"
+      }]
+    },
+    {
+      "id": "discussion",
+      "content": "Thanks for asking, {member}. Start with {channel:channel-getting-started} and let us know which step needs a clearer explanation.",
+      "buttons": [
+        { "id": "thanks", "label": "That helped", "style": "success", "action": "respond", "response": "Thanks for the feedback, {member}. This sample response stays on your device." }
+      ]
+    }
+  ],
+  "messages": [
+    { "id": "rules", "label": "Community rules", "templateId": "rules", "channelId": "channel-rules" },
+    { "id": "welcome", "label": "Welcome", "templateId": "welcome", "channelId": "channel-welcome" },
+    {
+      "id": "announcement", "label": "Announcement", "templateId": "update", "channelId": "channel-announcements",
+      "values": { "section": "Announcements", "heading": "Community play night", "body": "Bring a friend or find a group in the community channels. This sample invitation illustrates a future event." }
+    },
+    {
+      "id": "patch-notes", "label": "Patch notes", "templateId": "release", "channelId": "channel-patch-notes",
+      "values": { "version": "Preview 0.1", "heading": "A smoother start", "changed": "Clearer prompts on the first visit to the lobby.", "fixed": "Returning players now keep their selected input settings." }
+    },
+    {
+      "id": "development", "label": "Development update", "templateId": "update", "channelId": "channel-dev-updates",
+      "values": { "section": "Development", "heading": "Inside the prototype", "body": "Imagine a shorter path from the main menu to your first match. In this example, the team is comparing two ways to help new players find a group." }
+    },
+    { "id": "reply", "label": "Thread reply", "templateId": "discussion", "channelId": "channel-questions", "threadId": "older-question" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "modules": {
+    "welcome": true,
+    "verification": true,
+    "tickets": false,
+    "moderation": true,
+    "events": true,
+    "polls": true,
+    "playtesting": true
+  }
+}

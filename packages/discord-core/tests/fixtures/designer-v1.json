@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "server": {
+    "name": "Workshop",
+    "description": "Weekly activities\nOpen to all"
+  },
+  "roles": [
+    {
+      "id": "r-a",
+      "name": "Hosts"
+    },
+    {
+      "id": "r-b",
+      "name": "Guests"
+    }
+  ],
+  "categories": [
+    {
+      "id": "public",
+      "name": "Open",
+      "access": "standard",
+      "roles": [
+        "r-b"
+      ],
+      "channels": [
+        {
+          "id": "talk",
+          "name": "Discussions",
+          "type": "forum",
+          "topic": "Topics and guidelines",
+          "slowmode": 30,
+          "nsfw": false
+        },
+        {
+          "id": "show",
+          "name": "Live",
+          "type": "stage",
+          "userLimit": 500
+        },
+        {
+          "id": "chat",
+          "name": "general",
+          "type": "text",
+          "topic": "Hello!",
+          "slowmode": 0,
+          "nsfw": true
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "name": "Bulletin",
+      "access": "announcements",
+      "roles": [
+        "r-a"
+      ],
+      "channels": [
+        {
+          "id": "updates",
+          "name": "events",
+          "type": "announcement",
+          "topic": "Upcoming events"
+        }
+      ]
+    },
+    {
+      "id": "staff",
+      "name": "Staff",
+      "access": "private",
+      "roles": [
+        "r-a"
+      ],
+      "channels": [
+        {
+          "id": "meeting",
+          "name": "Voice",
+          "type": "voice",
+          "userLimit": 5
+        }
+      ]
+    }
+  ]
+}

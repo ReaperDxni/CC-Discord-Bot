@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem using fictional data.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Omit tokens, real server details, logs, screenshots of private data and generated files. [Report vulnerabilities privately](https://github.com/ReaperDxni/CC-Discord-Bot/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment
+      description: Include the release or commit, operating system and relevant Node.js or browser version.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use the fictional Orchard Club example. Include the command or screen and sample profile.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Describe the result in your own words.
+    validations:
+      required: true

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CC · Bot Dashboard</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <a class="skip" href="#page-title">Skip to content</a>
+  <div class="workspace">
+    <div id="sidebar">
+      <nav id="navigation" aria-label="Dashboard">
+        <div class="brand"><strong class="logo">CC</strong>Bot Dashboard<button class="quiet push" id="close-menu" hidden aria-label="Close menu">×</button></div>
+        <button id="overview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</button>
+        <h2>Server design</h2>
+        <button id="access"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 5 8 9 8-4 8-9V6ZM9 12l2 2 4-4"/></svg>Access matrix</button>
+        <button id="diff"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 9h4M11 7v4M9 16h6"/></svg>Draft changes <span id="count" class="push"></span></button>
+        <button id="scenario"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v6H3zM3 14h18v6H3zM7 7h1M7 17h1"/></svg>Server plan</button>
+        <h2>Onboarding</h2>
+        <button id="welcome"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v12H9l-5 4v-4H3zM8 10h8"/></svg>Welcome</button>
+        <button id="verification"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9ZM8 12l3 3 5-6"/></svg>Verification</button>
+        <h2>Community simulator</h2>
+        <button id="workload"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l2 2 4-4M12 5h9M3 12l2 2 4-4M12 12h9M3 19l2 2 4-4M12 19h9"/></svg>Staff workspace</button>
+        <button id="bugs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8h10v8a5 5 0 0 1-10 0ZM9 8V6a3 3 0 0 1 6 0v2M3 6l4 4m10 0 4-4M3 13h4m10 0h4M3 20l4-4m10 0 4 4"/></svg>Bug reports</button>
+        <button id="selfRoles"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20a2 2 0 0 0 4 0"/></svg>Notification roles</button>
+        <button id="updates"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h6l12-5v16L9 15H3zM9 9v6M5 15l2 6h4l-2-6"/></svg>Updates</button>
+        <button id="giveaways"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8C1 8 7 -3 12 8C17 -3 23 8 12 8Z"/></svg>Giveaways</button>
+        <button id="suggestions"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4ZM8 9h8M8 13h5"/></svg>Suggestions</button>
+        <button id="knowledge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Knowledge base</button>
+        <button id="tickets"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6ZM15 8v2m0 4v2"/></svg>Tickets</button>
+        <button id="moderation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17M7 21h10M4 6h16M6 6l-4 9q4 4 8 0zM18 6l-4 9q4 4 8 0z"/></svg>Moderation</button>
+        <button id="events"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></svg>Events</button>
+        <button id="polls"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20V9M12 20V4M19 20v-6"/></svg>Polls</button>
+      </nav>
+    </div>
+    <dialog id="drawer" aria-label="Dashboard menu"></dialog>
+    <main>
+      <div class="heading">
+        <button id="menu" hidden aria-label="Open menu" aria-controls="drawer" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+        <div><div class="eyebrow" id="server"></div><h1 id="page-title" tabindex="-1">Overview</h1></div>
+        <span class="offline">Offline</span>
+        <div id="draft-actions" class="actions push">
+          <button id="edit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></svg>Edit JSON</button>
+          <button id="reset" class="quiet push" disabled>Reset draft</button>
+          <button id="export" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export JSON</button>
+        </div>
+      </div>
+      <section id="overview-view"></section>
+      <div id="stats" hidden></div>
+      <p id="module-notice" role="status" hidden></p>
+      <p class="community-issue" id="community-issue" role="status" hidden></p>
+      <div id="practice" hidden>
+        <div class="practice-bar">
+          <label>Act as<select id="operator"></select></label>
+          <div><strong id="practice-role"></strong><small>Use fictional examples. Staff can save progress before reloading.</small></div>
+          <span id="practice-time" class="push"></span>
+          <button id="open-workload" hidden></button>
+        </div>
+        <details id="practice-backups" hidden>
+          <summary>Simulation progress</summary>
+          <p>Includes all profiles, article drafts, update drafts and templates, giveaway entries and results, private suggestions, private bug reports, private tickets, votes and cases. Keep backups private. Browser storage may be cleared or unavailable for local files.</p>
+          <div class="scenario-actions">
+            <button id="save-practice">Save locally</button>
+            <button id="resume-practice">Resume saved</button>
+            <button id="export-practice">Export simulation</button>
+            <button id="import-practice">Import simulation</button>
+            <button id="forget-practice" class="quiet">Remove local save</button>
+            <input id="practice-file" type="file" accept=".json,application/json" hidden>
+          </div>
+          <p id="practice-status" role="status"></p>
+        </details>
+        <div id="practice-error" role="alert"></div>
+        <div id="workload-status" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <section id="workload-view" hidden></section>
+      <section id="bugs-view" hidden></section>
+      <section id="self-roles-view" hidden></section>
+      <section id="updates-view" hidden></section>
+      <section id="giveaways-view" hidden></section>
+      <section id="suggestions-view" hidden></section>
+      <section id="knowledge-view" hidden></section>
+      <section id="tickets-view" hidden></section>
+      <section id="moderation-view" hidden></section>
+      <section id="events-view" class="activity" hidden></section>
+      <section id="polls-view" class="activity" hidden></section>
+      <div id="design">
+        <aside id="preview" aria-label="Server preview" hidden>
+          <div class="bar"><strong>Server preview</strong><button id="add" class="quiet push" aria-label="Add category" title="Add category">+</button></div>
+          <label class="picker">View as<select id="role"></select></label>
+          <nav id="tree" aria-label="Simulated channel list"></nav>
+        </aside>
+        <div>
+          <section id="permissions" hidden>
+            <p>Select a category to edit its channels and access rules.</p>
+            <div class="scroll" tabindex="0" role="region" aria-label="Category access by role"><table id="matrix" aria-label="Access matrix"></table></div>
+            <p class="note">Each column simulates one ordinary member role with default view and send access. Post and Read refer to text channels. Voice channels follow category visibility. Role order follows the draft.</p>
+          </section>
+          <section id="review" hidden>
+            <p>Compared with the bundled configuration. IDs track renamed and moved items. Removing a draft entry never deletes Discord content.</p>
+            <div id="lines"></div>
+          </section>
+          <section id="scenario-view" hidden>
+            <p class="note">Compare your draft with a Discord observation or a simulated snapshot. Tests run on a temporary copy. Keep observations and bindings private.</p>
+            <div class="scenario-actions">
+              <input type="file" id="observation-file" accept=".json,application/json" hidden>
+              <button id="load-observation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 16v5h16v-5"/></svg>Import observation</button>
+              <input type="file" id="snapshot-file" accept=".json,application/json" hidden>
+              <button id="load-snapshot">Load snapshot</button>
+              <button id="save-snapshot">Export draft snapshot</button>
+              <button id="restore-snapshot" class="quiet" disabled>Use bundled server</button>
+            </div>
+            <div class="scenario-summary">
+              <div><small id="source-name"></small><strong id="plan-count" role="status"></strong></div>
+              <button id="rehearse" class="primary" disabled>Test changes</button>
+            </div>
+            <p id="plan-status" role="status"></p>
+            <div id="observation-tools" hidden>
+              <div class="scenario-actions">
+                <div class="plan-views" role="group" aria-label="Comparison view">
+                  <button id="show-matches" aria-controls="binding-panel">Matches</button>
+                  <button id="show-differences" aria-controls="operations">Differences</button>
+                </div>
+                <input type="file" id="bindings-file" accept=".json,application/json" hidden>
+                <button id="load-bindings">Import bindings</button>
+                <button id="export-bindings" disabled>Export bindings</button>
+              </div>
+            </div>
+            <p id="binding-status" role="status"></p>
+            <div id="binding-panel" hidden></div>
+            <div id="operations"></div>
+          </section>
+        </div>
+      </div>
+      <section id="welcome-view" hidden>
+        <p id="welcome-intro">Simulate a new member joining. The preview uses your server draft. No message is sent.</p>
+        <div class="welcome-layout">
+          <div class="compose">
+            <label>Welcome channel<select id="destination"></select></label>
+            <label>Message template<textarea id="template" rows="7" spellcheck="true"></textarea></label>
+            <div class="insert">
+              <button id="member-token">{member}</button>
+              <button id="server-token">{server}</button>
+              <select id="channel-token" aria-label="Insert channel reference"></select>
+            </div>
+            <div class="actions">
+              <button id="restore-welcome" class="quiet">Reset message</button>
+              <button id="export-welcome" class="primary push" disabled>Export community.json</button>
+            </div>
+          </div>
+          <div>
+            <label>Sample member<input id="member-name" value="Alex" maxlength="80" autocomplete="off"></label>
+            <div class="message" aria-live="polite">
+              <div class="message-head"><strong id="target"></strong><span id="length" class="push"></span></div>
+              <div id="welcome-error"></div>
+              <div id="bubble">
+                <strong class="logo">CC</strong>
+                <div><strong>CC Bot</strong> <span class="bot-tag">BOT</span><div id="content"></div></div>
+              </div>
+            </div>
+            <p id="post-warning"></p>
+          </div>
+        </div>
+        <p>Export includes welcome and verification settings. The sample name stays in this page.</p>
+      </section>
+      <section id="verification-view" hidden>
+        <p id="verification-intro">Simulate accepting the server rules. Role changes stay in this preview.</p>
+        <div class="welcome-layout">
+          <div class="compose">
+            <label class="verify-toggle"><input type="checkbox" id="include-verification"> Include verification in community.json</label>
+            <label>Rules channel<select id="rules-channel"></select></label>
+            <label>Member role<select id="member-role"></select></label>
+            <small>Roles with private access or restricted posting privileges are excluded.</small>
+            <div class="actions">
+              <button id="restore-verification" class="quiet">Reset settings</button>
+              <button id="export-verification" class="primary push" disabled>Export community.json</button>
+            </div>
+          </div>
+          <div>
+            <label>Sample account<select id="account">
+              <option value="new">New member</option>
+              <option value="existing">Member with this role</option>
+              <option value="bot">Bot account</option>
+            </select></label>
+            <div class="message">
+              <div class="message-head"><strong id="rules-title"></strong><span class="offline push">Simulation</span></div>
+              <div class="verify-body">
+                <strong id="verify-state" role="status"></strong>
+                <div id="verify-result"></div>
+                <div class="actions">
+                  <button class="primary" id="accept-rules" disabled>Accept rules</button>
+                  <button class="quiet" id="restart-verification">Start over</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p>Export includes welcome and verification settings. Sample accounts and confirmations stay in this page.</p>
+      </section>
+      <p id="blocker" role="status"></p>
+      <footer id="result" role="status"></footer>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="title">
+    <form id="form">
+      <h2 id="title"></h2>
+      <div id="fields"></div>
+      <div id="error" role="alert"></div>
+      <div class="actions"><button type="button" class="quiet push" id="cancel">Cancel</button><button class="primary" id="save">Update draft</button></div>
+    </form>
+  </dialog>
+  <script>/* SCRIPT */</script>
+</body>
+</html>

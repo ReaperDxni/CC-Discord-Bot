@@ -1,0 +1,43 @@
+.kb-view,.kb-maintenance,.kb-pair,.kb-list,.kb-results,.kb-assistance,.kb-history {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: start;
+  gap: 12px;
+}
+.kb-view,.kb-maintenance { gap: 20px }
+.kb-view > p { margin: 0 }
+.kb-maintenance { grid-template-columns: minmax(210px,32%) minmax(0,1fr) }
+.kb-maintenance .kb-list { max-height: 52vh; overflow-y: auto; margin: -5px; padding: 5px }
+.kb-pair { grid-template-columns: repeat(auto-fit,minmax(min(185px,100%),1fr)) }
+.kb-pair label { min-width: 0 }
+.kb-view input::placeholder,.kb-view textarea::placeholder { opacity: 1; color: var(--muted) }
+.kb-view .kb-draft { background: #403226; color: #ffc685 }
+.kb-view small:empty,.kb-list:empty { display: none }
+.kb-assistance,.kb-history { border-top: 1px solid var(--line); padding-top: 14px; gap: 8px }
+:is(.kb-assistance,.kb-history) h3 { margin: 0; font-size: 15px }
+.kb-solution,.kb-history details {
+  padding: 12px 14px;
+  border: 1px solid #373c49;
+  border-radius: 9px;
+  background: #15181f;
+  overflow-wrap: anywhere;
+}
+.kb-solution[open] { background: #172625; border-color: #3a625b }
+:is(.kb-solution,.kb-history) summary { font-weight: 650; cursor: pointer; min-height: 26px; padding-block: 3px }
+:is(.kb-solution,.kb-history) summary::marker { color: var(--mint) }
+.kb-solution .kb-match { color: var(--mint); margin: 3px 0 0 16px }
+:is(.kb-solution,.kb-history details) > :not(summary) { margin-top: 8px }
+.kb-solution .kb-meta { color: #bccdce }
+.kb-text { white-space: pre-wrap; line-height: 1.65 }
+.kb-assistance .kb-text { max-height: min(30vh,220px); overflow-y: auto }
+.kb-vote { gap: 8px }
+.kb-vote small { margin-right: 4px; color: #c2c9d6 }
+.kb-vote button { padding: 7px 12px }
+.kb-vote button[aria-pressed=true] { border-color: var(--mint); color: var(--mint); background: #20423a }
+@media (max-width: 720px) {
+  .kb-view,.kb-maintenance { gap: 12px }
+  .kb-maintenance { grid-template-columns: minmax(0,1fr) }
+  .kb-maintenance .kb-list { max-height: 30vh }
+  .kb-vote small { width: 100% }
+  .kb-vote button { flex: 1; min-height: 40px }
+}

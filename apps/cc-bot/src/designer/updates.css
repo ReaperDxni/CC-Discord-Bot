@@ -1,0 +1,45 @@
+.update-view,.update-layout,.update-list,.update-pair,.update-preview,.update-actions,.update-sections,.update-view fieldset {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: start;
+  gap: 12px;
+}
+.update-layout { grid-template-columns: minmax(230px,32%) minmax(0,1fr); gap: 20px }
+.update-list { max-height: 48vh; overflow-y: auto; margin: -6px; padding: 6px }
+.update-list .ticket-row { white-space: normal }
+.update-pair { grid-template-columns: repeat(auto-fit,minmax(min(184px,100%),1fr)); align-items: end }
+.update-view :is(h3,ol,fieldset) { margin: 0 }
+.update-view h3 { font-size: 15px }
+.update-view :is(label,fieldset) { min-width: 0 }
+.update-view fieldset { border: 1px solid var(--line); padding: 12px; border-radius: 9px }
+.update-view fieldset label { display: block; margin: 0 }
+.update-view fieldset button { justify-self: start }
+.update-sections:empty { display: none }
+.update-view :is(input,textarea)::placeholder { color: #aab4c6; opacity: 1 }
+.update-border { border-top: 1px solid var(--line); padding-top: 14px }
+.update-preview { gap: 8px }
+.update-embed { background: #11151c; border-left: 4px solid var(--mint); border-radius: 6px; padding: 14px 18px }
+.update-embed small:first-child { font-weight: 650; color: var(--mint); margin-bottom: 4px }
+.update-embed h3 { font-size: 18px }
+.update-embed p { white-space: pre-wrap; color: #d3dae7; margin-top: 4px }
+.update-embed :is(strong,small:last-child) { display: block; margin-top: 12px }
+.update-view .update-ready { color: var(--mint) }
+.update-view .update-blocked,.update-view .update-warning { color: #ffdeb0 }
+.update-view .update-warning { background: #332a24; padding: 12px; border-radius: 8px }
+.update-recovery { display: grid; gap: 8px; padding: 14px; background: #1c3532; border-radius: 8px }
+.update-recovery p { color: #d3dae7 }
+.update-recovery button { justify-self: start }
+.update-history summary { cursor: pointer; font-weight: 600; padding-block: 6px }
+.update-history summary::marker { color: var(--mint) }
+.update-history ol { padding: 0; list-style: none }
+.update-history li { padding: 8px 0 }
+.update-history li + li { border-top: 1px solid var(--line) }
+.update-snapshot summary { font-size: 13px; color: var(--mint) }
+.update-snapshot p { white-space: pre-wrap; margin-bottom: 8px }
+.update-snapshot strong { display: block; margin-top: 6px }
+@media (max-width: 720px) {
+  .update-layout { grid-template-columns: minmax(0,1fr); gap: 12px }
+  .update-list { max-height: 27vh }
+  .update-view .actions button { flex: 1 1 auto }
+  .update-view :is(button,input,select,summary) { min-height: 44px }
+}

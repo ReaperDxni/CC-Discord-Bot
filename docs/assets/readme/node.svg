@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="28" role="img" aria-label="Node.js 24+">
+  <rect x=".5" y=".5" width="115" height="27" rx="6" fill="#191c2a" stroke="#42485e"/>
+  <path d="M9 10h2v2h2v4h-2v2H9v-2h2v-4H9zM15 16h6v2h-6z" fill="#78e7c7"/>
+  <text x="28" y="18" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#edf1ff">Node.js <tspan fill="#78e7c7">24+</tspan></text>
+</svg>

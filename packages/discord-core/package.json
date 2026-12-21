@@ -1,0 +1,25 @@
+{
+  "name": "@reaperdxni/discord-core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./bot": "./src/bot.ts",
+    "./permissions": "./src/permissions.ts",
+    "./security": "./src/security.ts",
+    "./observation": "./src/observation.ts",
+    "./readiness": "./src/readiness.ts",
+    "./observe": "./src/observe.ts",
+    "./live": "./src/discord.ts"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@discordjs/rest": "^2.6.3",
+    "discord-api-types": "^0.38.64",
+    "zod": "^4.6.7"
+  }
+}
